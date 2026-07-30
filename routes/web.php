@@ -3,9 +3,14 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Services\WhatsAppEngineService;
+use App\Models\Device;
 
-Route::get('/test-engine-status', function (WhatsAppEngineService $engine) {
-    return $engine->getStatus();
+Route::get('/test-connect-device/{device}', function (Device $device, WhatsAppEngineService $engine) {
+    return $engine->connect($device->id);
+});
+
+Route::get('/test-qr-device/{device}', function (Device $device, WhatsAppEngineService $engine) {
+    return $engine->getQr($device->id);
 });
 
 Route::get('/', function () {

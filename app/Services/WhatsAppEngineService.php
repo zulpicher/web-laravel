@@ -22,21 +22,31 @@ class WhatsAppEngineService
             ->timeout(10);
     }
 
-    public function getStatus(): array
+    public function connect(int $deviceId): array
     {
-        return $this->client()->get('/status')->json();
+        return $this->client()->post("/device/{$deviceId}/connect")->json();
     }
 
-    public function getQr(): array
+    public function getStatus(int $deviceId): array
     {
-        return $this->client()->get('/qr')->json();
+        return $this->client()->get("/device/{$deviceId}/status")->json();
     }
 
-    public function sendMessage(string $number, string $message): array
+    public function getQr(int $deviceId): array
     {
-        return $this->client()->post('/send-message', [
+        return $this->client()->get("/device/{$deviceId}/qr")->json();
+    }
+
+    public function sendMessage(int $deviceId, string $number, string $message): array
+    {
+        return $this->client()->post("/device/{$deviceId}/send-message", [
             'number' => $number,
             'message' => $message,
         ])->json();
+    }
+
+    public function logout(int $deviceId): array
+    {
+        return $this->client()->post("/device/{$deviceId}/logout")->json();
     }
 }
