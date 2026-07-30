@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'wa_engine' => [
+        'url' => env('WA_ENGINE_URL', 'http://127.0.0.1:3000'),
+        'api_key' => env('WA_ENGINE_API_KEY'),
+        'webhook_key' => env('WA_ENGINE_WEBHOOK_KEY'),
+    ],
+
 ];

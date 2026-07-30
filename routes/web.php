@@ -2,6 +2,11 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Services\WhatsAppEngineService;
+
+Route::get('/test-engine-status', function (WhatsAppEngineService $engine) {
+    return $engine->getStatus();
+});
 
 Route::get('/', function () {
     return view('welcome');
