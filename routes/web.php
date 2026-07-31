@@ -6,6 +6,11 @@ use App\Services\WhatsAppEngineService;
 use App\Models\Device;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ContactGroupController;
+use App\Http\Controllers\ContactController;
+
+Route::resource('contact-groups', ContactGroupController::class)->except(['show']);
+Route::resource('contacts', ContactController::class)->except(['show']);
 
 Route::middleware('auth')->group(function () {
     Route::resource('devices', DeviceController::class)->except(['show']);
