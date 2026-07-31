@@ -4,6 +4,16 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Services\WhatsAppEngineService;
 use App\Models\Device;
+use App\Http\Controllers\DeviceController;
+use App\Http\Controllers\DashboardController;
+
+Route::middleware('auth')->group(function () {
+    Route::resource('devices', DeviceController::class)->except(['show']);
+
+    Route::post('/devices/{device}/connect', [DeviceController::class, 'connect'])->name('devices.connect');
+    Route::get('/devices/{device}/qr', [DeviceController::class, 'qr'])->name('devices.qr');
+    Route::get('/devices/{device}/status', [DeviceController::class, 'status'])->name('devices.status');
+});
 
 Route::get('/test-connect-device/{device}', function (Device $device, WhatsAppEngineService $engine) {
     return $engine->connect($device->id);
@@ -17,9 +27,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
